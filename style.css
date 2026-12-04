@@ -333,3 +333,10 @@ footer{padding:2rem;text-align:center;font-size:.78rem;letter-spacing:.1em;color
 footer a{color:var(--lagoon);text-decoration:none;border-bottom:1px solid #1b7f8c55}
 @media(max-width:860px){.c-grid{grid-template-columns:1fr}.postcard{grid-template-columns:1fr;transform:none}.postcard::before{display:none}.pc-right{border-top:1px dashed #0d4a5a40}.postmark{top:.8rem;right:5.5rem}}
 @media(prefers-reduced-motion:reduce){.postcard,.phone{animation:none!important;transition:none!important}.postcard.sent{animation:none;opacity:.4}}
+
+/* scroll hint under "step inside": a mouse with a rolling wheel */
+.cue .mouse{display:block;width:22px;height:34px;border:1.5px solid var(--deep);border-radius:12px;position:relative;margin-top:.2rem;background:#ffffff66}
+.cue .mouse b{position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--deep);animation:wheel 1.6s cubic-bezier(.5,0,.3,1) infinite}
+.cue small{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);font-weight:500;margin-top:-.1rem}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cue .mouse b{animation:none;opacity:1}}
