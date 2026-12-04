@@ -234,7 +234,7 @@
   <button class="mnav prev" id="mPrev" aria-label="Previous">‹</button>
   <button class="mnav next" id="mNext" aria-label="Next">›</button>
   <div class="mwrap">
-    <div class="mimg"><img id="mImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+    <div class="mimg"><button class="mexpand" id="mExpand" aria-label="View the picture full screen">⤢ Full screen</button><img id="mImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
     <aside class="minfo">
       <p class="eyebrow" id="mCat"></p>
       <h3 id="mTitle"></h3>
@@ -243,6 +243,15 @@
       <p class="mcount" id="mCount"></p>
     </aside>
   </div>
+</div>
+
+<!-- FULL-SCREEN picture viewer -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Picture, full screen">
+  <button class="vclose" id="vClose" aria-label="Close full screen">×</button>
+  <button class="mnav prev vnav" id="vPrev" aria-label="Previous">‹</button>
+  <button class="mnav next vnav" id="vNext" aria-label="Next">›</button>
+  <div class="vscroll" id="vScroll"><img id="vImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+  <p class="vhint">Click the picture to zoom in and out</p>
 </div>
 
 <script src="admin/config.js"></script>

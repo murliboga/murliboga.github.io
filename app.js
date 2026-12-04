@@ -332,12 +332,31 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
     modal.hidden = false; lock();
     [1, -1].forEach(function (d) { var n = c.items[(cur.i + d + c.items.length) % c.items.length]; (new Image()).src = IMG + n.f; });
   }
-  function closeModal() { modal.hidden = true; if (room.hidden) unlock(); }
+  function closeModal() { var v = $('#viewer'); if (v) v.hidden = true; modal.hidden = true; if (room.hidden) unlock(); }
   $('#mClose').onclick = closeModal;
   $('#mPrev').onclick = function () { openModal(cur.c, cur.i - 1); };
   $('#mNext').onclick = function () { openModal(cur.c, cur.i + 1); };
   modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('mwrap') || e.target.classList.contains('mimg')) closeModal(); });
+  // full-screen viewer: click the picture (or the Full screen button) in the details panel
+  var viewer = $('#viewer'), vImg = $('#vImg');
+  function openViewer() { vImg.src = $('#mImg').src; vImg.alt = $('#mImg').alt; viewer.classList.remove('zoomed'); $('#vScroll').scrollTo(0, 0); viewer.hidden = false; }
+  function closeViewer() { viewer.hidden = true; viewer.classList.remove('zoomed'); }
+  function stepViewer(d) { (d < 0 ? $('#mPrev') : $('#mNext')).click(); openViewer(); }
+  $('#mImg').addEventListener('click', openViewer);
+  $('#mExpand').addEventListener('click', openViewer);
+  $('#vClose').onclick = closeViewer;
+  $('#vPrev').onclick = function () { stepViewer(-1); };
+  $('#vNext').onclick = function () { stepViewer(1); };
+  vImg.addEventListener('click', function (e) {
+    e.stopPropagation(); var z = viewer.classList.toggle('zoomed'), sc = $('#vScroll');
+    if (z) { var r = vImg.getBoundingClientRect(); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * ((e.clientX - r.left) / Math.max(r.width, 1)); sc.scrollTop = (sc.scrollHeight - sc.clientHeight) * ((e.clientY - r.top) / Math.max(r.height, 1)); }
+  });
+  $('#vScroll').addEventListener('click', function (e) { if (e.target === this) closeViewer(); });
   addEventListener('keydown', function (e) {
+    if (!viewer.hidden) {
+      if (e.key === 'Escape') closeViewer(); else if (e.key === 'ArrowLeft') stepViewer(-1); else if (e.key === 'ArrowRight') stepViewer(1);
+      e.stopImmediatePropagation(); return;
+    }
     if (!modal.hidden) {
       if (e.key === 'Escape') closeModal();
       else if (e.key === 'ArrowLeft') $('#mPrev').click();
