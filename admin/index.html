@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Art from Heart</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section id="login" class="login" hidden>
+  <form id="loginForm" autocomplete="on">
+    <p class="eyebrow">Art from Heart</p>
+    <h1>Admin</h1>
+    <label>Username <input id="lUser" name="username" autocomplete="username" required autofocus></label>
+    <label>Password <input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Log in</button>
+    <p class="err" id="lErr" role="alert"></p>
+    <p class="note">Only the artist can sign in here.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <b class="brand">Art from Heart <span>admin</span></b>
+    <span id="status" class="status" role="status"></span>
+    <button class="btn primary" id="pubTop" hidden>Publish to site</button>
+    <a class="btn ghost" href="../" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn ghost" id="logout">Log out</button>
+  </header>
+  <div class="shell">
+    <nav class="side" id="side">
+      <button data-tab="art" class="on">Artworks</button>
+      <button data-tab="cats">Categories</button>
+      <button data-tab="pub">Publish</button>
+      <button data-tab="acct">Account</button>
+    </nav>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog"></aside>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

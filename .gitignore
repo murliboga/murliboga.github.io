@@ -1,0 +1,7 @@
+admin/secrets.json
+admin/secrets.json.tmp
+admin/backups/
+content/
+.DS_Store
+__pycache__/
+.impeccable/
