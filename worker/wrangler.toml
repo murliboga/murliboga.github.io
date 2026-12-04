@@ -3,7 +3,7 @@ main = "index.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-GH_REPO = "OWNER/REPO"                      # fill in: the GitHub repository that holds the site
+GH_REPO = "murliboga/murliboga.github.io"
 GH_BRANCH = "main"
 ADMIN_USER = "murli"
-ALLOWED_ORIGIN = "https://OWNER.github.io"  # fill in: the site's address (no path, no trailing slash)
+ALLOWED_ORIGIN = "https://murliboga.github.io"
