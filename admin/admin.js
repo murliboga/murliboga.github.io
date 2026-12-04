@@ -13,7 +13,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function api(method, path, body, raw) {
-    var o = { method: method, headers: { 'X-Requested-With': 'afh' }, credentials: API ? 'omit' : 'same-origin' };
+    var o = { method: method, headers: API ? {} : { 'X-Requested-With': 'afh' }, credentials: API ? 'omit' : 'same-origin' };   // online: the bearer token protects it, and an extra header would need a CORS preflight
     if (TOKEN) o.headers.Authorization = 'Bearer ' + TOKEN;
     if (body !== undefined) {
       if (raw) { o.body = body; o.headers['Content-Type'] = 'application/octet-stream'; }
@@ -34,7 +34,7 @@
   function showApp() { $('#login').hidden = true; $('#app').hidden = false; }
   function boot() {
     api('GET', '/api/me').then(function (m) { state.online = m.mode === 'online'; document.body.classList.toggle('online', state.online); return load(); }).then(function () { showApp(); render(); })
-      .catch(function (e) { if (e.status === 401) showLogin(); else { showLogin(); $('#lErr').textContent = 'Cannot reach the admin app. Start it first (Start Admin.command).'; } });
+      .catch(function (e) { if (e.status === 401) showLogin(); else { showLogin(); $('#lErr').textContent = 'Cannot reach the admin service. Check your internet and try again.'; } });
   }
   function load() { return api('GET', '/api/data').then(function (d) { state.data = d; state.dirty = false; }); }
 
