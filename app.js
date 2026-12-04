@@ -36,7 +36,15 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
       s.style.setProperty('--i', i + offset);
       paint(s);
       if (offset === 0 && i === 0) s.style.setProperty('--bg', 'url(' + IMG + seeds[0] + ')');
-      s.addEventListener('pointerenter', function () { paint(s); });
+      // hover: drift the painting and, after the next one has fully loaded, swap it. Never swap mid-load (that blanked the letter = flicker)
+      var busy = 0;
+      s.addEventListener('pointerenter', function () {
+        var now = Date.now(); if (now - busy < 900) return; busy = now;
+        s.style.setProperty('--bp', Math.round(rnd(10, 90)) + '% ' + Math.round(rnd(10, 90)) + '%');
+        var f = pick(fillPool), im = new Image();
+        im.onload = function () { s.style.setProperty('--bg', 'url(' + IMG + f + ')'); };
+        im.src = IMG + f;
+      });
       host.appendChild(s);
     });
   }
