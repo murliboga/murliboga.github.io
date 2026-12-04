@@ -92,8 +92,28 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
       a.className = 'hf'; a.href = '#' + c.key;
       a.style.cssText = '--fh:calc(var(--hh)*.92);--ar:' + it.w + '/' + it.h + ';' + (left ? 'left:' : 'right:') + dist + 'px';
       a.innerHTML = '<span class="fr"><span class="mt"><img src="' + IMG + it.f + '" alt="' + c.title + '" loading="lazy" decoding="async"></span></span><b>' + c.title + '</b><i>Room ' + c.no + '</i>';
+      a.dataset.d = dist;
       (left ? lw : rw).appendChild(a);
     });
+
+    // The browser's own 3D hit-testing misses the left wall, so work out which frame is under the pointer ourselves.
+    var space = $('.space'), sceneEl = $('#scene');
+    function frameAt(x, y) {
+      var m = /translate3d\([^,]+,[^,]+,\s*(-?[\d.]+)px/.exec(sceneEl.style.transform || ''), T = m ? parseFloat(m[1]) : 0, best = null, bw = 0;
+      document.querySelectorAll('#scene .hf').forEach(function (f) {
+        if (T - parseFloat(f.dataset.d) > 650) return;          // already behind the viewer
+        var r = f.getBoundingClientRect();
+        if (r.width < 4 || x < r.left || x > r.right || y < r.top || y > r.bottom) return;
+        if (r.width > bw) { bw = r.width; best = f; }            // the nearest (largest) one wins
+      });
+      return best;
+    }
+    space.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hf')) return;   // the right wall already works natively
+      var f = frameAt(e.clientX, e.clientY);
+      if (f) { e.preventDefault(); location.hash = f.getAttribute('href'); }
+    });
+    space.addEventListener('mousemove', function (e) { space.style.cursor = frameAt(e.clientX, e.clientY) ? 'pointer' : ''; });
   })();
 
   var heroWrap = $('#top'), heroBg = $('#heroBg'), titleWrap = $('#titleWrap'), veil = $('#veil'), cue = $('#cue'), haze = $('#haze'), hallNote = $('#hallNote');
