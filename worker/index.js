@@ -164,7 +164,11 @@ async function contact(env, req, ip) {
     body: JSON.stringify({ from: 'Art from Heart <onboarding@resend.dev>', to: [env.CONTACT_TO], reply_to: email,
       subject: 'Art from Heart: ' + topic, text: 'From: ' + (name || '(no name)') + ' <' + email + '>\nAbout: ' + topic + '\n\n' + message + '\n\n(Sent from the website postcard. Reply to answer them directly.)' }),
   });
-  if (!r.ok) throw new HttpError(502, 'Could not send just now. Please try the email button instead.');
+  if (!r.ok) {
+    let why = ''; try { why = (await r.json()).message || ''; } catch (e) {}
+    console.log('resend failed', r.status, why);
+    throw new HttpError(502, 'Could not send just now' + (why ? ' (' + why.slice(0, 140) + ')' : '') + '.');
+  }
   return { ok: true };
 }
 

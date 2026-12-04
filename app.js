@@ -364,7 +364,6 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
   var card = $('#postcard'); if (!card) return;
   // address is assembled here so it is not sitting in the page as plain text
   var P = ['bogamurli', 'gmail.com'], ADDR = P.join('@');
-  $('#pcAddr').textContent = ADDR;
   var name = $('#pcName'), msg = $('#pcMsg'), note = $('#pcNote');
   name.addEventListener('input', function () { $('#pcSign').textContent = name.value.trim() || 'you'; });
   function compose() {
@@ -382,7 +381,7 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
     card.classList.add('sent'); note.textContent = 'On its way. Your mail app should open now.';
     setTimeout(function () {
       location.href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
-      setTimeout(function () { card.classList.remove('sent'); note.textContent = 'If nothing opened, use "Open in Gmail" or copy the address.'; }, 1400);
+      setTimeout(function () { card.classList.remove('sent'); note.textContent = 'If nothing opened, copy the address and email directly.'; }, 1400);
     }, 700);
   }
   card.addEventListener('submit', function (e) {
@@ -396,12 +395,8 @@ fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }
       name: name.value.trim(), email: mail, topic: (card.querySelector('input[name=topic]:checked') || {}).value, message: msg.value.trim(), hp: $('#pcHp').value }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Could not send.'); }); })
       .then(function () { card.classList.add('sent'); note.textContent = 'Delivered. Murli will write back to you.'; })
-      .catch(function (err) { note.textContent = (err.message || 'Could not send.') + ' You can also use Open in Gmail.'; })
+      .catch(function (err) { note.textContent = (err.message || 'Could not send.') + ' You can copy the address and email directly.'; })
       .then(function () { sending = false; $('#pcSend').disabled = false; });
-  });
-  $('#pcGmail').addEventListener('click', function () {
-    if (!ready()) return; var m = compose();
-    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ADDR) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body), '_blank', 'noopener');
   });
   $('#pcCopy').addEventListener('click', function () {
     (navigator.clipboard ? navigator.clipboard.writeText(ADDR) : Promise.reject()).then(function () { note.textContent = 'Address copied.'; }, function () { note.textContent = 'Select the address above and copy it.'; });
